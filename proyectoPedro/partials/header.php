@@ -3,9 +3,21 @@
 
     <nav>
         <a href="index.php">Inicio</a>
-        <a href="dashboard.php">Dashboard</a>
-    </nav>
+        
+    <?php
+    if (isset($_SESSION["user_loggeado"])):?>
 
-    <button href="login.php" class="capsula">Iniciar sesión</button>
+    <a href="dashboard.php">Opciones</a>
+    </nav>
+    
+
+    <a href="logout.php" class="capsula">Cerrar sesión</a>
+
+    <?php else: ?>
+    
+    </nav>
+    <a href="login.php" class="capsula">Iniciar sesión</a>
+        
+    <?php endif; ?>
 </header>
 

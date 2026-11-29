@@ -17,8 +17,27 @@ if (isset($_SESSION["user_loggeado"])){
 </head>
 <body>
 
+    <?php include_once "partials/header.php";?>
+
     <section class="formulario-login">
     <form action="middleware.php" method="POST">
+
+        <?php
+        if ( $_SERVER["REQUEST_METHOD"]=="GET" && isset($_GET["error"])){
+
+            if ($_GET["error"] == "user-inexistent"){
+                echo "<p class='error'>Usuario no existe</p>";
+            
+            } else if ($_GET["error"] == "passwd-incorrect") {
+                echo "<p class='error'>Constraseña incorrecta</p>";
+                
+            } else {
+                echo "<p class='error'>Acceso denegado</p>";
+
+            }
+        }
+
+        ?>
 
         <div class="form-div">
         <label for="username">Usuario:</label>
@@ -31,7 +50,7 @@ if (isset($_SESSION["user_loggeado"])){
         </div>
 
         <div class="form-div">
-        <button type="submit">Iniciar Sesión</button>
+        <button class="capsula" type="submit">Enviar</button>
         </div>
     </form>
     </section>

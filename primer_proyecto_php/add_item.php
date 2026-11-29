@@ -67,7 +67,7 @@ include_once "./partials/nav.php";
     </form>
 
     <?php
-    if ($_SERVER["REQUEST_METHOD"] == "POST"){
+    /* if ($_SERVER["REQUEST_METHOD"] == "POST"){
         $item = ["id" => count($peliculas)+1, "titulo" => $_POST['titulo'] , "genero" => $_POST['genero'], "anyo" => $_POST['anyo'],
         "imagen" => RUTA_IMG.$_POST['imagen'], "destacado" => isset($_POST['destacado'])];
 
@@ -75,8 +75,31 @@ include_once "./partials/nav.php";
         pintarTarjeta($item);
         ?></section><?php
     }
+    ?> */
+
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $item = [
+        "id" => count($peliculas)+1,
+        "titulo" => $_POST['titulo'] ,
+        "genero" => $_POST['genero'],
+        "anyo" => $_POST['anyo'],
+        "imagen" => RUTA_IMG.$_POST['imagen'],
+        "destacado" => isset($_POST['destacado'])
+    ];
+
+    array_push($peliculas, $item);
+    //$peliculas[] = $item; // Otra forma de hacerse: array_push($peliculas, $item);
+
+    ?><section><?php
+    pintarTarjeta($item);
+    ?></section><?php
+    }
     ?>
 
+    <?php
+    include_once "partials/lista-catalogo.php";
+    ?>
 
 </body>
 </html>

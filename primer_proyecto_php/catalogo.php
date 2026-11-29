@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 include_once "config.php";
 include_once "data.php";
 ?>
@@ -16,30 +18,7 @@ include_once "data.php";
     <?php include_once "partials/header.php"; ?>
     <?php include_once "partials/nav.php"; ?>
     
-<h2>Todas las películas</h2>
-<section class="pelis-total">
-    <?php foreach ($peliculas as $pelicula):
-        
-        pintarTarjeta($pelicula);
-        
-    
-    endforeach;
-    ?>
-</section>
-
-
-<?php $categoria = "Comedia"; ?>
-<h2>Películas de <?=$categoria?> </h2>
-<section class="pelis-filtro">
-    <?php foreach ($peliculas as $pelicula):
-        if ($pelicula["genero"]===$categoria):
-    
-            pintarTarjeta($pelicula);
-        
-        endif;
-    endforeach;
-    ?>
-</section>  
+    <?php include_once "partials/lista-catalogo.php"; ?>
 
 <br>
 <hr>

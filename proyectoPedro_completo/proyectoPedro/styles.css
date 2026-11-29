@@ -1,0 +1,126 @@
+body {
+    background-color: white;
+}
+
+.formulario-login {
+    padding: 20px;
+    border: 1px solid #ced4da;
+    border-radius: 15px;
+    
+    width: 400px;
+    min-width: 400px;
+    text-align: center;
+    margin: 40px auto ;
+
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-div {
+    padding: 20px;
+}
+
+.error {
+    color: red;
+    font-weight: bold;
+}
+
+header {
+    width: 90%;
+    margin: auto;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header > img {
+    display: block;
+    width: 150px;
+}
+
+header > nav {
+    display: flex;
+    flex-direction: row;
+
+}
+
+a {
+    text-decoration: none;
+    color: black;
+    padding: 30px;
+}
+
+.capsula {
+    background-color: black;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 15px;
+}
+
+.foto-texto {
+    margin: auto;
+    position: relative;
+    width: 800px;
+}
+
+.foto-gym {
+    display: block;
+    border-radius: 10px;
+    width: 800px;
+}
+
+.foto-texto > .texto-interno {
+    position: absolute;
+    left: 30px;
+    bottom: 30px;
+    text-transform: uppercase;
+    color: white/* #d4f50b */;
+    font-size: xx-large;
+    font-weight: 800;
+    line-height: 3rem;
+    text-shadow: 2px 2px 2px black;
+}
+
+
+.funciones {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 20px;
+
+    margin: auto;
+
+    width: fit-content;
+}
+
+.resultado {
+    width: fit-content;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ced4da;
+    border-radius: 15px;
+}
+
+.centrado {
+    text-align: center;
+}
+
+.tabla {
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabla th, .tabla td {
+    border: 1px solid #ced4da;
+    padding: 6px 12px;
+}
+
+textarea, select, input[type=number], input[type=time] {
+    padding: 6px;
+}
